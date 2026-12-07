@@ -1,10 +1,12 @@
-# Checks every pull request into develop (etalii.adp spec 002, FR-017): a pull request that reintroduces a retired use
+# Checks every pull request into develop and every change to develop (etalii.adp spec 002, FR-017): a pull request that reintroduces a retired use
 # of the ADP vocabulary fails. The runner and its list of retired patterns and allowances live in etalii.adp and are
 # read from its develop branch, so every repository is checked against the same list.
 name: Build
 
 on:
   pull_request:
+    branches: [develop]
+  push:
     branches: [develop]
   workflow_dispatch:
 
